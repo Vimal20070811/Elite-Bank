@@ -1,4 +1,4 @@
-# ◆ Meridian Bank
+# ◆ Elite Bank Application
 
 A full, working, security-hardened **modern banking application model** built with **zero external runtime dependencies** on **Node.js 24 built-ins** (`node:sqlite`, `node:crypto`, `node:http`, `node:test`) and a responsive modern HTML5/CSS3/ES2024 web interface.
 
