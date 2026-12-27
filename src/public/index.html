@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elite Bank — Simple, Safe Banking</title>
+  <meta name="description" content="Elite Bank — check your balance, send money fast, and stay protected every day." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <!-- Full-page animated backdrop & cursor FX layer (zero layout impact) -->
+    <div class="auth-full-bg" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-orb hero-orb-4"></div>
+      <div class="hero-grid-bg"></div>
+      <div class="auth-cursor-glow"></div>
+    </div>
+    <canvas id="auth-fx-canvas" class="auth-fx-canvas" aria-hidden="true"></canvas>
+    <div class="auth-cursor-ring" aria-hidden="true"></div>
+
+    <aside class="auth-hero">
+      <div class="auth-hero-inner">
+        <div class="brand brand-light anim-rise anim-d1">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-text">Elite<span class="brand-sub">Bank</span></span>
+        </div>
+
+        <div class="auth-hero-copy">
+          <h1 class="anim-rise anim-d2">Simple, safe banking for every day.</h1>
+          <p class="anim-rise anim-d3">Check your balance, send money in seconds, and control your cards — all in one place.</p>
+        </div>
+
+        <!-- Animated Floating Card Preview -->
+        <div class="hero-showcase anim-rise anim-d3" aria-hidden="true">
+          <div class="showcase-card">
+            <div class="showcase-card-top">
+              <span class="showcase-bank">Elite Bank</span>
+              <span class="showcase-wave">)))</span>
+            </div>
+            <div class="showcase-chip"></div>
+            <div class="showcase-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;4821</div>
+            <div class="showcase-bottom">
+              <div>
+                <div class="showcase-label">Cardholder</div>
+                <div class="showcase-val">Elite Member</div>
+              </div>
+              <div class="showcase-brand">VISA</div>
+            </div>
+            <div class="showcase-sheen"></div>
+          </div>
+
+          <div class="showcase-pill showcase-pill-income">
+            <span class="showcase-pill-dot green"></span>
+            <div>
+              <div class="showcase-pill-title">+$1,250.00</div>
+              <div class="showcase-pill-sub">Money received</div>
+            </div>
+          </div>
+
+          <div class="showcase-pill showcase-pill-safe">
+            <span class="showcase-pill-shield">✓</span>
+            <div>
+              <div class="showcase-pill-title">Protected</div>
+              <div class="showcase-pill-sub">2-step safety ready</div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="auth-simple-list anim-rise anim-d4">
+          <li><span class="sec-dot"></span><span><strong>Send money fast</strong> — easy transfers anytime</span></li>
+          <li><span class="sec-dot"></span><span><strong>Control your cards</strong> — freeze or unlock in one tap</span></li>
+          <li><span class="sec-dot"></span><span><strong>Stay safe</strong> — simple 2-step sign-in protection</span></li>
+        </ul>
+
+        <div class="auth-hero-footer anim-rise anim-d4">
+          <span class="pill-badge">Elite Bank · Demo App</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card anim-card-in">
+        <div class="auth-card-head">
+          <div class="brand brand-mobile">
+            <span class="brand-mark" aria-hidden="true">E</span>
+            <span class="brand-text">Elite <span class="brand-sub-dark">Bank</span></span>
+          </div>
+          <div class="auth-tabs" data-mode="login" role="tablist">
+            <span class="auth-tab-slider" aria-hidden="true"></span>
+            <button type="button" class="auth-tab active" data-auth-tab="login" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Open Account</button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="form-stack auth-form-anim" autocomplete="on">
+          <div class="auth-form-title">
+            <h2>Welcome back</h2>
+            <p class="muted">Sign in to your Elite Bank account.</p>
+          </div>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="pw-input-wrap">
+              <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <div id="login-error" class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block btn-auth">
+            <span class="btn-label">Sign in</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+          <p class="auth-footnote">Account pauses after 5 wrong tries to keep you safe.</p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="form-stack auth-form-anim" autocomplete="on" hidden>
+          <div class="auth-form-title">
+            <h2>Join Elite Bank</h2>
+            <p class="muted">Open your free account in less than a minute.</p>
+          </div>
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" name="fullName" placeholder="Your name" autocomplete="name" minlength="2" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="pw-input-wrap">
+              <input type="password" name="password" id="reg-password" placeholder="12+ chars, letters, number &amp; symbol" autocomplete="new-password" minlength="12" required />
+              <button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password">Show</button>
+            </div>
+            <div class="pw-meter" aria-hidden="true"><div id="reg-pw-bar" class="pw-meter-bar"></div></div>
+            <small id="reg-pw-hint" class="muted">Use 12+ characters with uppercase, lowercase, a number, and a symbol.</small>
+          </label>
+          <div id="register-error" class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block btn-auth">
+            <span class="btn-label">Create account</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- MFA Verification Step -->
+        <form id="mfa-form" class="form-stack auth-form-anim" autocomplete="one-time-code" hidden>
+          <div class="mfa-badge">2-Step Check</div>
+          <div class="auth-form-title">
+            <h2>Enter your code</h2>
+            <p class="muted">Type the 6-digit code from your app, or a backup code.</p>
+          </div>
+          <label class="field">
+            <span>Security code</span>
+            <input type="text" name="code" class="code-input" placeholder="123456" autocomplete="one-time-code" required />
+          </label>
+          <div id="mfa-error" class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block btn-auth">
+            <span class="btn-label">Verify &amp; sign in</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="mfa-cancel-btn" class="btn btn-ghost btn-block">Back to sign in</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- AUTHENTICATED APP SHELL -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-text">Elite<span class="brand-sub">Bank</span></span>
+        </div>
+        <button type="button" id="sidebar-close" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button type="button" class="nav-item active" data-view="overview">
+          <span class="nav-icon" aria-hidden="true">◈</span><span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-view="accounts">
+          <span class="nav-icon" aria-hidden="true">▤</span><span>Accounts</span>
+        </button>
+        <button type="button" class="nav-item" data-view="transfers">
+          <span class="nav-icon" aria-hidden="true">⇄</span><span>Move Money</span>
+        </button>
+        <button type="button" class="nav-item" data-view="transactions">
+          <span class="nav-icon" aria-hidden="true">≡</span><span>Activity</span>
+        </button>
+        <button type="button" class="nav-item" data-view="cards">
+          <span class="nav-icon" aria-hidden="true">▭</span><span>Cards</span>
+        </button>
+        <button type="button" class="nav-item" data-view="goals">
+          <span class="nav-icon" aria-hidden="true">◎</span><span>Goals</span>
+        </button>
+        <button type="button" class="nav-item" data-view="security">
+          <span class="nav-icon" aria-hidden="true">⛨</span><span>Security</span>
+        </button>
+        <button type="button" id="nav-admin" class="nav-item nav-admin" data-view="admin" hidden>
+          <span class="nav-icon" aria-hidden="true">⌘</span><span>Admin Console</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-chip">
+          <div id="user-avatar" class="avatar">AV</div>
+          <div class="user-meta">
+            <div id="user-name" class="user-name">—</div>
+            <div id="user-role" class="user-role">customer</div>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-sidebar btn-block">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Open navigation">☰</button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Your balances, cashflow, and recent ledger activity</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="mfa-status-pill" class="status-pill status-warn" title="Two-factor authentication status">2FA Off</span>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle light/dark theme">◐</button>
+          <button type="button" id="quick-transfer-btn" class="btn btn-primary btn-sm">+ Send Money</button>
+        </div>
+      </header>
+
+      <main id="view-root" class="view-root"></main>
+    </div>
+  </div>
+
+  <!-- NATIVE MODAL DIALOG (Reusable for step-up auth, new account, goal, etc.) -->
+  <dialog id="app-dialog" class="app-dialog">
+    <div class="dialog-header">
+      <h3 id="dialog-title">Confirm Action</h3>
+      <button type="button" id="dialog-close" class="icon-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

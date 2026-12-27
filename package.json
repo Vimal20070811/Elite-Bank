@@ -1,0 +1,16 @@
+{
+  "name": "meridian-bank",
+  "version": "1.0.0",
+  "description": "Meridian Bank — Modern, security-hardened full-stack banking application model powered by Node.js 24 built-ins and SQLite double-entry ledger.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/banking.test.js"
+  }
+}
